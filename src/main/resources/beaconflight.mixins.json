@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.willoworks.beaconflight.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"BeaconBlockEntityAccessor",
+		"BeaconBlockEntityMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "beaconflight",
+	"version": "${version}",
+	"name": "Beacon Flight",
+	"description": "Grants vanilla-style creative flight while near an active beacon, paid for continuously with XP.",
+	"authors": [
+		"willoworks"
+	],
+	"contact": {
+		"repo": "https://github.com/willoworks/test-mod-for-laim"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.willoworks.beaconflight.BeaconFlight"
+		]
+	},
+	"mixins": [
+		"beaconflight.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

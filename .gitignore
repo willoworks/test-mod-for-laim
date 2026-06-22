@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# Eclipse
+*.launch
+
+# IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# macOS
+*.DS_Store
+
+# Fabric run directory
+run/
+
+# Java
+*.class
+hs_err_*.log

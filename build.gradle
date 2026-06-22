@@ -1,0 +1,77 @@
+plugins {
+	// Fabric Loom. As of 2026 the plugin id is 'net.fabricmc.fabric-loom-remap'
+	// (pulled live from the official 1.21.1 example mod). It is resolved from the
+	// Fabric maven declared in settings.gradle (pluginManagement), not the plugin portal.
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// Loom automatically adds the Fabric maven and the Minecraft library mavens.
+	// Add extra mod repositories here only if you depend on other mods.
+}
+
+loom {
+	mods {
+		"beaconflight" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+	// Yarn mappings, per project requirement. NOTE: the official template now uses
+	// loom.officialMojangMappings(); we deliberately use Yarn here. All Java in this
+	// mod is written against Yarn names.
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API — used for ServerTickEvents, ServerLifecycleEvents,
+	// CommandRegistrationCallback and ServerPlayConnectionEvents.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	from("LICENSE")
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	repositories {
+		// Add publishing repositories here if you want to publish the mod.
+	}
+}
